@@ -1,8 +1,8 @@
-## 1. 创建一个cargo项目
+### 1. 创建一个cargo项目
 ```shell
 cargo new my_curl_wrapper
 ```
-## 2. 修改Cargo.toml，依赖libc，生成c动态库
+### 2. 修改Cargo.toml，依赖libc，生成c动态库
 ```toml
 [package]
 name = "my_curl_wrapper"
@@ -17,7 +17,7 @@ crate-type = ["cdylib"]
 libc = "0.2"
 
 ```
-## 3. 在src下新建一个lib.rs
+### 3. 在src下新建一个lib.rs
 ```rust
 extern crate libc;
 use libc::c_void;
@@ -36,13 +36,13 @@ pub extern "C" fn curl_easy_init() -> *mut CURL {
 }
 ```
 
-## 4. 构建rust，生成的so在target/debug目录下
+### 4. 构建rust，生成的so在target/debug目录下
 ```
 cargo build
 ```
 ![image](https://github.com/benqhdri/curl/assets/80582089/a2f1d3c5-e6ba-4738-915a-ec892b31c762)
 
-## 5. 创建对应的my_curl_wrapper.h文件
+### 5. 创建对应的my_curl_wrapper.h文件
 ```c
 typedef struct {
   int value;
@@ -51,7 +51,7 @@ typedef struct {
 CURL *curl_easy_init();
 ```
 
-## 6. 编写c测试代码
+### 6. 编写c测试代码
 ```c
 #include <stdio.h>
 #include "my_curl_wrapper.h"
@@ -67,5 +67,5 @@ int main() {
 }
 ```
 
-## 7. 运行结果
+### 7. 运行结果
 ![image](https://github.com/benqhdri/curl/assets/80582089/5017081c-30f8-43ba-9488-51263379c5e9)
